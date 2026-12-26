@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "overtimeworks-game-tori",
+  "main": "src/game-worker.ts",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "GAME_SLUG": "tori"
+  },
+  "routes": [
+    {
+      "pattern": "games.overtimeworks.kr/tori*",
+      "zone_name": "overtimeworks.kr"
+    }
+  ],
+  "assets": {
+    "directory": "./dist-tori",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/tori/health"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}
