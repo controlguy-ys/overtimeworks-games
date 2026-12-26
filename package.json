@@ -1,0 +1,20 @@
+{
+  "name": "overtimeworks-games",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Overtimeworks Games Hub & Cloudflare Worker (games.overtimeworks.kr)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:ci": "node scripts/build.mjs --fetch",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run build && npm run typecheck",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build:ci && wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "wrangler": "^4.14.0"
+  }
+}
